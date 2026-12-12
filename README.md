@@ -1,6 +1,6 @@
 # SOAR + EDR Lab: LimaCharlie and Shuffle
 
-LimaCharlie, the EDR (endpoint detection and response) tool, catches a credential dumper (LaZagne) on a Windows 11 VM. Shuffle, the SOAR (security orchestration, automation and response) platform, sends the alert to Slack and email, and an analyst decides in Slack whether to cut the machine off the network. If they click YES, Shuffle isolates the host through the LimaCharlie API and confirms it worked.
+LimaCharlie, the EDR (endpoint detection and response) tool, catches a credential dumper (LaZagne) on a Windows 11 VM. Shuffle, the SOAR (security orchestration, automation and response) platform, runs a playbook I built that sends the alert to Slack and email, and an analyst decides in Slack whether to cut the machine off the network. If they click YES, Shuffle isolates the host through the LimaCharlie API and confirms it worked.
 
 ---
 
