@@ -188,7 +188,7 @@ The orange node above Slack 1 is a Python script, and its only job is formatting
 
 The script pulls out the fields an analyst actually needs (hostname, internal IP, process ID, command line, file path, sensor ID, and a link to the event), turns LimaCharlie's timestamp into a readable UTC time, and builds a clean Slack message out of them. You can see the difference in the email alert below. The email skips the formatter, so its time still shows as a raw number of milliseconds.
 
-I'm not very good at Python yet, so I used an AI model, Claude 5.5, to help me write the script. I told it which fields I wanted and what the message should look like, then tested it against real detections in Shuffle until the output came out right. I made sure I understood what each line does before I kept it.
+I'm not proficient at Python yet, so I used an AI model, Claude 5.5, to help me write the script. I told it which fields I wanted and what the message should look like, then tested it against real detections in Shuffle until the output came out right. I made sure I understood what each line does before I kept it.
 
 ### Alerting
 
@@ -265,8 +265,6 @@ Why ask a human first? Isolation is disruptive. A false positive that auto-isola
 Why a least-privilege API key? The LimaCharlie key in Shuffle only has `sensor.get` and `sensor.task`. That's enough to isolate a host and check its status, and nothing else. If Shuffle got compromised, that key couldn't delete rules, change outputs, or touch org settings.
 
 Why a JWT instead of passing the key directly? LimaCharlie's API expects a short-lived JWT. The workflow trades the API key for a fresh token on every run, so the long-lived key never goes into the isolation request itself. The key lives in a Shuffle workflow variable, not hardcoded in any node.
-
-Why HTTP nodes instead of Shuffle's LimaCharlie app? The community app hung on Shuffle cloud and sent the raw API key where LimaCharlie wanted a JWT. Three plain HTTP requests were easier to debug and I knew exactly what each one sent.
 
 ---
 
