@@ -107,7 +107,7 @@ The `not: true` block came from a problem I hit. Every run created two detection
 | LaZagne - Isolation Approval (Slack) | Subflow that builds the YES/NO message and posts it to Slack |
 | LaZagne - Not Isolated | Runs when the analyst clicks NO and posts the decline message |
 
-Before the isolation steps, a quick note on JWTs. A JWT (JSON Web Token) is a temporary pass. Think of a visitor badge at a base gate: you show your ID once at the front desk, they hand you a badge, and the badge stops working at the end of the day. Here the API key is the ID and the JWT is the badge. LimaCharlie's API won't take the API key on its own. You trade the key for a JWT first, then send the JWT with every request, and it expires on its own soon after.
+Before the isolation steps, a quick note on JWTs. A JWT (JSON Web Token) is a temporary pass. LimaCharlie's API won't take the API key on its own. You trade the key for a JWT first, then send the JWT with every request, and it expires on its own soon after.
 
 The isolation part is three HTTP calls:
 
